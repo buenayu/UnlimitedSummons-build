@@ -1,0 +1,16 @@
+== cmake version ==
+cmake version 4.5.0
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+== configure ==
+CMake Error at CMakeLists.txt:3 (project):
+  Generator
+
+    Visual Studio 17 2022
+
+  could not find any instance of Visual Studio.
+
+
+
+-- Configuring incomplete, errors occurred!
+exit=1
