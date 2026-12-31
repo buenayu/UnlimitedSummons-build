@@ -1,0 +1,61 @@
+name: Build UnlimitedSummons
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'dist/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --verbose
+
+      - name: Stage DLL and checksums
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dll = Join-Path $PWD 'build\Release\UnlimitedSummons.dll'
+          if (-not (Test-Path -LiteralPath $dll)) {
+            $dll = Get-ChildItem -Path build -Recurse -Filter UnlimitedSummons.dll | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $dll -or -not (Test-Path -LiteralPath $dll)) { throw 'UnlimitedSummons.dll not found' }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item -LiteralPath $dll -Destination 'dist\UnlimitedSummons.dll' -Force
+          $hash = (Get-FileHash -LiteralPath 'dist\UnlimitedSummons.dll' -Algorithm SHA256).Hash.ToLowerInvariant()
+          $size = (Get-Item -LiteralPath 'dist\UnlimitedSummons.dll').Length
+          [System.IO.File]::WriteAllText((Join-Path $PWD 'dist\UnlimitedSummons.sha256'), "$hash  UnlimitedSummons.dll`n", [System.Text.UTF8Encoding]::new($false))
+          $b64 = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $PWD 'dist\UnlimitedSummons.dll')))
+          [System.IO.File]::WriteAllText((Join-Path $PWD 'dist\UnlimitedSummons.dll.b64'), $b64, [System.Text.UTF8Encoding]::new($false))
+          $info = @(
+            "commit=$env:GITHUB_SHA",
+            "run_id=$env:GITHUB_RUN_ID",
+            "dll_size=$size",
+            "dll_sha256=$hash",
+            "built_at=$([DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))"
+          ) -join "`n"
+          [System.IO.File]::WriteAllText((Join-Path $PWD 'dist\build_info.txt'), $info + "`n", [System.Text.UTF8Encoding]::new($false))
+          Write-Output $info
+
+      - name: Commit build artifacts to main
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f dist
+          if (git diff --cached --quiet) { Write-Output 'No changes to commit'; exit 0 }
+          git commit -m "CI: build UnlimitedSummons v1.0.0 ($env:GITHUB_SHA)"
+          git push origin HEAD:main
