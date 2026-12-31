@@ -1,18 +1,9 @@
 name: hello-test
-on: [push, workflow_dispatch]
+on: workflow_dispatch
 permissions:
-  contents: write
+  contents: read
 jobs:
   test:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Set-Content -Path dist/hello.txt -Value "ran=$env:GITHUB_SHA" -Encoding utf8NoBOM
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f dist
-          git commit -m 'CI: hello'
-          git push
+      - run: echo hello
