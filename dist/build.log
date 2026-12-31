@@ -1,0 +1,63 @@
+Change Dir: 'D:/a/UnlimitedSummons-build/UnlimitedSummons-build/build'
+
+Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" ALL_BUILD.vcxproj /p:Configuration=Release /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+MSBuild version 17.14.60+43b635718 for .NET Framework
+Build started 12/31/2026 4:02:46 AM.
+
+Project "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\ALL_BUILD.vcxproj" on node 1 (default targets).
+Project "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\ALL_BUILD.vcxproj" (1) is building "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\ZERO_CHECK.vcxproj" (2) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "x64\Release\ZERO_CHECK\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "x64\Release\ZERO_CHECK\ZERO_CHECK.tlog\".
+InitializeBuildStatus:
+  Creating "x64\Release\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "x64\Release\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild".
+CustomBuild:
+  1>Checking Build System
+FinalizeBuildStatus:
+  Deleting file "x64\Release\ZERO_CHECK\ZERO_CHECK.tlog\unsuccessfulbuild".
+  Touching "x64\Release\ZERO_CHECK\ZERO_CHECK.tlog\ZERO_CHECK.lastbuildstate".
+Done Building Project "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\ZERO_CHECK.vcxproj" (default targets).
+Project "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\ALL_BUILD.vcxproj" (1) is building "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj" (3) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "UnlimitedSummons.dir\Release\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\Release\".
+  Creating directory "UnlimitedSummons.dir\Release\UnlimitedSummons.tlog\".
+InitializeBuildStatus:
+  Creating "UnlimitedSummons.dir\Release\UnlimitedSummons.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "UnlimitedSummons.dir\Release\UnlimitedSummons.tlog\unsuccessfulbuild".
+CustomBuild:
+  Building Custom Rule D:/a/UnlimitedSummons-build/UnlimitedSummons-build/CMakeLists.txt
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\CL.exe /c /nologo /W4 /WX /diagnostics:column /O2 /Ob2 /D _WINDLL /D _UNICODE /D UNICODE /D WIN32 /D _WINDOWS /D NDEBUG /D UNICODE /D _UNICODE /D WIN32_LEAN_AND_MEAN /D NOMINMAX /D "CMAKE_INTDIR=\"Release\"" /D UnlimitedSummons_EXPORTS /EHsc /MT /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++20 /permissive- /Fo"UnlimitedSummons.dir\Release\\" /Fd"UnlimitedSummons.dir\Release\vc143.pdb" /external:W4 /Gd /TP /errorReport:queue  /utf-8 "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp"
+  main.cpp
+D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(289,30): error C2440: 'reinterpret_cast': cannot convert from 'uintptr_t' to 'intptr_t' [D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj]
+      D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(289,30):
+      Conversion is a valid standard conversion, which can be performed implicitly or by use of static_cast, C-style cast or function-style cast
+  
+D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(288,20): error C2737: 'callRel': const object must be initialized [D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj]
+D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(291,32): error C2440: 'reinterpret_cast': cannot convert from 'uintptr_t' to 'intptr_t' [D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj]
+      D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(291,32):
+      Conversion is a valid standard conversion, which can be performed implicitly or by use of static_cast, C-style cast or function-style cast
+  
+D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(290,20): error C2737: 'branchRel': const object must be initialized [D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj]
+Done Building Project "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj" (default targets) -- FAILED.
+Done Building Project "D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\ALL_BUILD.vcxproj" (default targets) -- FAILED.
+
+Build FAILED.
+
+"D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\ALL_BUILD.vcxproj" (default target) (1) ->
+"D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj" (default target) (3) ->
+(ClCompile target) -> 
+  D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(289,30): error C2440: 'reinterpret_cast': cannot convert from 'uintptr_t' to 'intptr_t' [D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj]
+  D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(288,20): error C2737: 'callRel': const object must be initialized [D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj]
+  D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(291,32): error C2440: 'reinterpret_cast': cannot convert from 'uintptr_t' to 'intptr_t' [D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj]
+  D:\a\UnlimitedSummons-build\UnlimitedSummons-build\src\main.cpp(290,20): error C2737: 'branchRel': const object must be initialized [D:\a\UnlimitedSummons-build\UnlimitedSummons-build\build\UnlimitedSummons.vcxproj]
+
+    0 Warning(s)
+    4 Error(s)
+
+Time Elapsed 00:00:02.66
+
