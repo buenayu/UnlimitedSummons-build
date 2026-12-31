@@ -285,10 +285,10 @@ bool ValidateAndPatch() noexcept
     }
 
     // Ensure both patched relative branches stay in rel32 range.
-    const intptr_t callRel = reinterpret_cast<intptr_t>(callRelay) -
-                             reinterpret_cast<intptr_t>(g_exeBase + kCallSiteRva + 5);
-    const intptr_t branchRel = reinterpret_cast<intptr_t>(branchCave) -
-                               reinterpret_cast<intptr_t>(g_exeBase + kDispelBranchRva + 5);
+    const intptr_t callRel = static_cast<intptr_t>(reinterpret_cast<uintptr_t>(callRelay)) -
+                             static_cast<intptr_t>(g_exeBase + kCallSiteRva + 5);
+    const intptr_t branchRel = static_cast<intptr_t>(reinterpret_cast<uintptr_t>(branchCave)) -
+                               static_cast<intptr_t>(g_exeBase + kDispelBranchRva + 5);
     if (callRel < INT32_MIN || callRel > INT32_MAX || branchRel < INT32_MIN || branchRel > INT32_MAX) {
         Log("[error] near allocation out of rel32 range (call=%lld branch=%lld)",
             static_cast<long long>(callRel), static_cast<long long>(branchRel));
